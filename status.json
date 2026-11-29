@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 17:33",
+ "updated": "2026-11-30",
  "rules": {
   "visitApplyPerWeek": 3,
   "visitConfirmPerWeek": 2,
@@ -3298,7 +3298,7 @@
    "type": "배송",
    "state": "발표전",
    "applied": "2026-11-26",
-   "ann": "2026-11-30",
+   "ann": "2026-12-01",
    "due": "",
    "u": "https://www.reviewplace.co.kr/pr/?id=322433",
    "ks": [
@@ -3402,7 +3402,7 @@
    "type": "배송",
    "state": "발표전",
    "applied": "2026-11-26",
-   "ann": "2026-11-30",
+   "ann": "2026-12-01",
    "due": "",
    "u": "https://www.reviewplace.co.kr/pr/?id=323188",
    "ks": [
@@ -3415,7 +3415,7 @@
    "type": "배송",
    "state": "발표전",
    "applied": "2026-11-26",
-   "ann": "2026-11-30",
+   "ann": "2026-12-01",
    "due": "",
    "u": "https://www.reviewplace.co.kr/pr/?id=323270",
    "ks": [
@@ -4915,5 +4915,5 @@
    "t": "부부 일정"
   }
  ],
- "synced": "2026-11-29 22:33"
+ "synced": "2026-11-30 07:35"
 }
