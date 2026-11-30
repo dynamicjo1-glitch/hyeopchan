@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 22:32",
+ "updated": "2026-12-01 07:36",
  "rules": {
   "visitApplyPerWeek": 3,
   "visitConfirmPerWeek": 2,
@@ -3061,7 +3061,7 @@
    "type": "배송",
    "state": "발표전",
    "applied": "2026-11-26",
-   "ann": "2026-12-02",
+   "ann": "2026-12-03",
    "due": "",
    "u": "https://www.reviewplace.co.kr/pr/?id=323338",
    "ks": [
@@ -4926,5 +4926,5 @@
    "t": "부부 일정"
   }
  ],
- "synced": "2026-11-30 22:32"
+ "synced": "2026-12-01 07:36"
 }
