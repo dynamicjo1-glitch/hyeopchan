@@ -223,4 +223,25 @@ document.addEventListener('click',async e=>{const t=e.target;if(t.closest('#fbk'
  if(t.id==='sh'){$('sh').classList.remove('on')}});
 document.addEventListener('keydown',e=>{if(st.tab!=='G'||st.view!=='swipe'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;if(e.key==='ArrowRight')swGo('right');else if(e.key==='ArrowLeft')swGo('left');else if(e.key==='z'||e.key==='Backspace')swUndo()});$('q').oninput=e=>{st.q=e.target.value;draw()};$('sort').onchange=e=>{st.sort=e.target.value;draw()};$('mng').onclick=sheetMng;
 cloudInit().then(()=>fetch('status.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){STA=j;APK=new Set((j.items||[]).flatMap(x=>x.ks||[]))}}).catch(()=>{})).then(()=>fetch('data.json?v='+Date.now())).then(r=>r.json()).then(j=>{D=j.items;META=j;$('upd').textContent=j.date.slice(5).replace('-','/')+' '+(j.time||'');draw();if(!ME)whoSheet()}).catch(e=>{$('m').innerHTML='<div class="empty">목록을 못 불러왔어요. 잠시 뒤 새로고침해 주세요.</div>'});
+
+/* 뒤로 가기 지원 (2026-12-08 의견 메모): 창(시트)·탭을 열 때 기록을 남겨 폰 뒤로 가기·텔레그램 뒤로 버튼으로 이전 화면으로 돌아간다 */
+(function(){try{
+ const sh=$('sh');let ignorePop=0,lastTab=st.tab,popping=false;
+ const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton;
+ const tgSync=()=>{try{if(!TG)return;const need=sh.classList.contains('on')||st.tab!=='M';need?TG.show():TG.hide()}catch(_){}};
+ history.replaceState({hc:1,tab:st.tab,sh:0},'');
+ new MutationObserver(()=>{const on=sh.classList.contains('on');const hs=history.state||{};
+  if(on&&!hs.sh){history.pushState({hc:1,tab:st.tab,sh:1},'')}
+  else if(!on&&hs.sh&&!popping){ignorePop++;history.back()}
+  tgSync()}).observe(sh,{attributes:true,attributeFilter:['class']});
+ const _draw=draw;draw=function(){const r=_draw.apply(this,arguments);
+  if(st.tab!==lastTab){if(!popping&&!sh.classList.contains('on'))history.pushState({hc:1,tab:st.tab,sh:0},'');lastTab=st.tab}
+  tgSync();return r};
+ addEventListener('popstate',e=>{if(ignorePop>0){ignorePop--;return}
+  const s=e.state||{};popping=true;
+  try{if(sh.classList.contains('on'))sh.classList.remove('on');
+   const t=s.tab||'M';if(t!==st.tab){st.tab=t;draw();scrollTo(0,0)}}finally{popping=false;lastTab=st.tab;tgSync()}});
+ if(TG)TG.onClick(()=>{if(history.state&&history.state.hc&&history.length>1)history.back();else{sh.classList.remove('on');if(st.tab!=='M'){st.tab='M';draw()}}});
+ tgSync();
+}catch(e){console.warn('back',e)}})();
 </script></body></html>
